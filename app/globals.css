@@ -209,6 +209,16 @@ html::-webkit-scrollbar-thumb:hover,
 .leaflet-popup-tip { box-shadow: none; }
 .leaflet-bar a { color: #2A1C0E; }
 
+/* Attribution OSM / CARTO : obligatoire, donc toujours visible, mais discrète. */
+#carte-pdv .leaflet-control-attribution {
+  padding: 1px 6px;
+  background: rgba(255, 252, 245, 0.6);
+  color: rgba(42, 28, 14, 0.65);
+  font-size: 9px;
+  line-height: 1.4;
+}
+#carte-pdv .leaflet-control-attribution a { color: inherit; }
+
 .pin-miel {
   width: 26px;
   height: 26px;

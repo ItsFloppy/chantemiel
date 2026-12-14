@@ -147,3 +147,11 @@ export const BEHOLD_FEED_ID: string = process.env.NEXT_PUBLIC_BEHOLD_FEED_ID ?? 
  * (via NEXT_PUBLIC_FEATURABLE_ID).
  */
 export const FEATURABLE_ID: string = process.env.NEXT_PUBLIC_FEATURABLE_ID ?? ''
+
+/**
+ * Clé CARTO Basemaps (carto.com/basemaps/apikey, gratuite, sans compte) pour le
+ * fond de carte Voyager de la carte des points de vente. CARTO sert désormais
+ * (constaté en novembre 2026) une tuile « API KEY REQUIRED » à toute requête sans clé.
+ * Sans clé, la carte se replie sur les tuiles OpenStreetMap standard.
+ */
+export const CARTO_API_KEY: string = process.env.NEXT_PUBLIC_CARTO_API_KEY ?? ''

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { SectionLabel } from './ui/SectionLabel'
-import { MIELLERIE } from '@/lib/data'
+import { CARTO_API_KEY, MIELLERIE } from '@/lib/data'
 import type { PointDeVente } from '@/lib/types'
 
 export function PointsDeVente({ points }: { points: PointDeVente[] }) {
@@ -41,12 +41,22 @@ export function PointsDeVente({ points }: { points: PointDeVente[] }) {
 
     const map = L.map(mapEl.current, { scrollWheelZoom: false, attributionControl: true })
     mapRef.current = map
+    map.attributionControl.setPrefix(false) // ne garder que les mentions obligatoires (OSM, CARTO)
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-    }).addTo(map)
+    // CARTO Voyager exige désormais une clé (sinon tuile filigranée « API KEY
+    // REQUIRED »). Sans clé configurée → repli sur les tuiles OpenStreetMap.
+    const osm = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    if (CARTO_API_KEY) {
+      L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(CARTO_API_KEY)}`, {
+        maxZoom: 19,
+        attribution: `${osm}, &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>`,
+      }).addTo(map)
+    } else {
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: osm,
+      }).addTo(map)
+    }
 
     const mkIcon = (cls: string) =>
       L.divIcon({ className: '', html: `<div class="pin-miel ${cls}"></div>`, iconSize: [26, 26], iconAnchor: [13, 26], popupAnchor: [0, -26] })
